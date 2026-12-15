@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-325-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3255",
+  "ontologySha256": "7f4ecd602e4d468e85c3284426992e8a97985259612124e020884810fc03fb37",
+  "ontologyMetadataSha256": "133d05cefbdbd2dd5133df0c116afdd7e816250ea04e52cc4091409bc7c41177",
+  "sdkTreeSha256": "7f25a75816dfbaa09298cc437336ba52a09296b19d8b5a39918357e0c883d956",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bb5e76a00d3c6cae0972fd1c0ee15d404d1ba01956ac5e4f7d83b7427cf17e1c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4c0a6bfea35b29378617a59fccf382721f3670751e822b00f0a4841ec6c316a7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a380801830cdee2210325ed859395709d847be512ae81a9dcd1c916df67c21eb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorGate.ts",
+      "sha256": "49a37b50262fcf333ce4e748adc76efaeb02a35cdc66365af07a0b4d2467b49f"
+    },
+    {
+      "path": "sdk/ontology/actions/blockActorProposal.ts",
+      "sha256": "16437a2d92f8435577faf47b0842046e27d530cac788d3c536f45c3125da6d59"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateEquipment.ts",
+      "sha256": "088ff7ab0976de3be8d982404f77fa972142db9d5816cf1aea87b3ae79fad020"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSessionOutcome.ts",
+      "sha256": "6ed96f52a836618546bb71701ef9863530310c7514292e0d3f52dbe5b3014c42"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeConsent.ts",
+      "sha256": "d9280363a2cbba24ca422f1486dde88af4bc56cc08cc7063f8d656d2c0c25cfc"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditEntry.ts",
+      "sha256": "7c4e4f576e4e917443bff39c52da51fd47362dd181c9ef53b90de056e3f26a5f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7fe7e96f7490c63f61029d3b2a21f99848dc87af16323fd4becc773fd022b586"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fcbb095554d8b62cf689d768bf8a102f65b0720836b4cf9040ce688caabb1ed5"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorProposal.ts",
+      "sha256": "a1b7ad2b3229827d2c6838fe49881ec1454a38a4225ceab479dbcb084debf874"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "c1b487020344cfc26f1d2720970f4bc33a50c49a0378de1229926adb176d3505"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentRecord.ts",
+      "sha256": "f3d592b0801746db8dd4fe9b0cbf396027dd153540fffa3f73eba0483414e696"
+    },
+    {
+      "path": "sdk/ontology/objects/ExerciseEquipment.ts",
+      "sha256": "00cf9817e1b08ea379071eb8026d4d2a82f77ad96170a408afd69b5cfd503a5b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "26fe9af41b65d5068d0aa1e648fee2545e3a9ddf430c1f3b42782581dec605e8"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysiotherapySession.ts",
+      "sha256": "aee95ed04318e7a0b22858d806ca9dc0a227a8819469224e6ea5d30f67774406"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
