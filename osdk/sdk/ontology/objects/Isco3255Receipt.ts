@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhysiotherapySession } from './PhysiotherapySession.js';
-import type { ActorProposal } from './ActorProposal.js';
+import type { Isco3255SchemeEntry } from './Isco3255SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExerciseEquipment {
+export namespace Isco3255Receipt {
   export type PropertyKeys =
-    | 'calibrationScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
-    | 'equipmentName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyCertified'
-    | 'lastCalibration'
-    | 'robotSetupStatus'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly actorProposals: ActorProposal.ObjectSet;
-    readonly sessions: $SingleLinkAccessor<PhysiotherapySession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3255SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,18 +58,6 @@ export namespace ExerciseEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentName'
-     */
-    readonly equipmentName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace ExerciseEquipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyCertified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSafetyCertified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotSetupStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotSetupStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RootCid'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ExerciseEquipment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExerciseEquipment, ExerciseEquipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3255Receipt, Isco3255Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExerciseEquipment.Props = keyof ExerciseEquipment.Props,
-  > = $Osdk.Instance<ExerciseEquipment, OPTIONS, K>;
+    K extends keyof Isco3255Receipt.Props = keyof Isco3255Receipt.Props,
+  > = $Osdk.Instance<Isco3255Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExerciseEquipment.Props = keyof ExerciseEquipment.Props,
+    K extends keyof Isco3255Receipt.Props = keyof Isco3255Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExerciseEquipment extends $ObjectTypeDefinition {
+export interface Isco3255Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExerciseEquipment';
-  primaryKeyApiName: 'equipmentId';
+  apiName: 'Isco3255Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExerciseEquipment.ObjectSet;
-    props: ExerciseEquipment.Props;
-    linksType: ExerciseEquipment.Links;
-    strictProps: ExerciseEquipment.StrictProps;
-    requiredProps: 'equipmentId';
-    apiName: 'ExerciseEquipment';
-    description: 'Physical exercise equipment managed by the mobility-assist robot for setup and supervised use.';
-    displayName: 'Exercise Equipment';
+    objectSet: Isco3255Receipt.ObjectSet;
+    props: Isco3255Receipt.Props;
+    linksType: Isco3255Receipt.Links;
+    strictProps: Isco3255Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3255Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3255.';
+    displayName: 'ISCO-3255 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ExerciseEquipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorProposals: $ObjectMetadata.Link<ActorProposal, true>;
-      sessions: $ObjectMetadata.Link<PhysiotherapySession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3255SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'equipmentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationScore'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,18 +193,6 @@ export interface ExerciseEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentName'
-       */
-      equipmentName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface ExerciseEquipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyCertified'
+       *   display name: 'OntologyVerificationState'
        */
-      isSafetyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'ReceiptId'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotSetupStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotSetupStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RootCid'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ExerciseEquipment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ExerciseEquipment';
+    rid: 'ri.Isco3255Receipt';
     status: 'ACTIVE';
-    titleProperty: 'equipmentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExerciseEquipment = {
+export const Isco3255Receipt = {
   type: 'object',
-  apiName: 'ExerciseEquipment',
+  apiName: 'Isco3255Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'equipmentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExerciseEquipment',
+    rid: 'ri.Isco3255Receipt',
   },
-} satisfies ExerciseEquipment & { internalDoNotUseMetadata: { rid: string } } as ExerciseEquipment;
+} satisfies Isco3255Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3255Receipt;

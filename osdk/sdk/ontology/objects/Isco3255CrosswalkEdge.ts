@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConsentRecord } from './ConsentRecord.js';
-import type { ExerciseEquipment } from './ExerciseEquipment.js';
+import type { Isco3255ConceptNode } from './Isco3255ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysiotherapySession {
+export namespace Isco3255CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'durationMinutes'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'exercisePlanId'
     | 'governanceStatus'
-    | 'outcomeScore'
-    | 'sessionDate'
-    | 'sessionId'
-    | 'sessionStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consentRecords: ConsentRecord.ObjectSet;
-    readonly equipmentRecords: ExerciseEquipment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3255ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +58,9 @@ export namespace PhysiotherapySession {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly durationMinutes: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +76,39 @@ export namespace PhysiotherapySession {
     /**
      *   property status: active
      *
-     *   display name: 'ExercisePlanId'
-     */
-    readonly exercisePlanId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeScore'
+     *   display name: 'MappingRelation'
      */
-    readonly outcomeScore: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStatus'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sessionStatus: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PhysiotherapySession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysiotherapySession, PhysiotherapySession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3255CrosswalkEdge, Isco3255CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysiotherapySession.Props = keyof PhysiotherapySession.Props,
-  > = $Osdk.Instance<PhysiotherapySession, OPTIONS, K>;
+    K extends keyof Isco3255CrosswalkEdge.Props = keyof Isco3255CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3255CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysiotherapySession.Props = keyof PhysiotherapySession.Props,
+    K extends keyof Isco3255CrosswalkEdge.Props = keyof Isco3255CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysiotherapySession extends $ObjectTypeDefinition {
+export interface Isco3255CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysiotherapySession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco3255CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysiotherapySession.ObjectSet;
-    props: PhysiotherapySession.Props;
-    linksType: PhysiotherapySession.Links;
-    strictProps: PhysiotherapySession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'PhysiotherapySession';
-    description: 'A single supervised physiotherapy session record containing exercise plan, duration, and outcome metrics.';
-    displayName: 'Physiotherapy Session';
+    objectSet: Isco3255CrosswalkEdge.ObjectSet;
+    props: Isco3255CrosswalkEdge.Props;
+    linksType: Isco3255CrosswalkEdge.Links;
+    strictProps: Isco3255CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3255CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3255 concepts to external registries.';
+    displayName: 'ISCO-3255 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface PhysiotherapySession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consentRecords: $ObjectMetadata.Link<ConsentRecord, true>;
-      equipmentRecords: $ObjectMetadata.Link<ExerciseEquipment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3255ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +193,9 @@ export interface PhysiotherapySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
+       *   display name: 'CrosswalkEdgeId'
        */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +211,39 @@ export interface PhysiotherapySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExercisePlanId'
-       */
-      exercisePlanId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeScore'
+       *   display name: 'MappingRelation'
        */
-      outcomeScore: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStatus'
+       *   display name: 'TargetConceptCode'
        */
-      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PhysiotherapySession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysiotherapySession';
+    rid: 'ri.Isco3255CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysiotherapySession = {
+export const Isco3255CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysiotherapySession',
+  apiName: 'Isco3255CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysiotherapySession',
+    rid: 'ri.Isco3255CrosswalkEdge',
   },
-} satisfies PhysiotherapySession & { internalDoNotUseMetadata: { rid: string } } as PhysiotherapySession;
+} satisfies Isco3255CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3255CrosswalkEdge;

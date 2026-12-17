@@ -8,25 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace revokeConsent {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentId: {
-      displayName: 'ConsentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentType: {
-      displayName: 'ConsentType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    consentVersion: {
-      displayName: 'ConsentVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -53,26 +59,32 @@ export namespace revokeConsent {
       nullable: false;
       type: 'string';
     };
-    grantedAt: {
-      displayName: 'GrantedAt';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
-    isRobotAssistPermitted: {
-      displayName: 'IsRobotAssistPermitted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    revokedAt: {
-      displayName: 'RevokedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,14 +104,16 @@ export namespace revokeConsent {
   };
 
   /**
-   * Revoke an active consent record, setting the revokedAt timestamp and halting any robot-assist permissions.
+   * Deterministically register a ISCO-3255 concept node from the official codebook.
    */
   export interface Params {
-    readonly consentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consentVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace revokeConsent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isRobotAssistPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly revokedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace revokeConsent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revoke an active consent record, setting the revokedAt timestamp and halting any robot-assist permissions.
+     * Deterministically register a ISCO-3255 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: revokeConsent.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<revokeConsent.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Revoke an active consent record, setting the revokedAt timestamp and halting any robot-assist permissions.
+ * Deterministically register a ISCO-3255 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} consentId
- * @param {ActionParam.PrimitiveType<"string">} consentType
- * @param {ActionParam.PrimitiveType<"string">} [consentVersion]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isRobotAssistPermitted]
- * @param {ActionParam.PrimitiveType<"timestamp">} revokedAt
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface revokeConsent extends ActionDefinition<revokeConsent.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'revokeConsent';
-    description: 'Revoke an active consent record, setting the revokedAt timestamp and halting any robot-assist permissions.';
-    displayName: 'Revoke Consent';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-3255 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ConsentRecord: {
+      Isco3255ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: revokeConsent.ParamsDefinition;
-    rid: 'ri.action.revoke-consent';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'revoke-consent';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: revokeConsent.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'revokeConsent';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'revoke-consent';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const revokeConsent: revokeConsent = {
-  apiName: 'revokeConsent',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'revoke-consent',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
