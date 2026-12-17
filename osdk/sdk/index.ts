@@ -1,23 +1,16 @@
-export {
-  approveGovernorGate,
-  blockActorProposal,
-  calibrateEquipment,
-  recordSessionOutcome,
-  revokeConsent,
-  sealAuditEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ActorProposal,
-  AuditLedgerEntry,
-  ConsentRecord,
-  ExerciseEquipment,
-  GovernorGate,
-  PhysiotherapySession,
+  RepositoryAnchor,
+  Isco3255ConceptNode,
+  Isco3255CrosswalkEdge,
+  Isco3255Receipt,
+  Isco3255SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

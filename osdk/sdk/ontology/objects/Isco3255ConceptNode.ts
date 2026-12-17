@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhysiotherapySession } from './PhysiotherapySession.js';
+import type { Isco3255SchemeEntry } from './Isco3255SchemeEntry.js';
+import type { Isco3255CrosswalkEdge } from './Isco3255CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConsentRecord {
+export namespace Isco3255ConceptNode {
   export type PropertyKeys =
-    | 'consentId'
-    | 'consentType'
-    | 'consentVersion'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedAt'
-    | 'isRobotAssistPermitted'
-    | 'revokedAt'
-    | 'sessionId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: $SingleLinkAccessor<PhysiotherapySession>;
+    readonly crosswalkEdges: Isco3255CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3255SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly consentId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentVersion'
+     *   display name: 'ClassificationCode'
      */
-    readonly consentVersion: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +91,33 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedAt'
+     *   display name: 'HierarchyDepth'
      */
-    readonly grantedAt: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRobotAssistPermitted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRobotAssistPermitted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevokedAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly revokedAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace ConsentRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConsentRecord, ConsentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3255ConceptNode, Isco3255ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
-  > = $Osdk.Instance<ConsentRecord, OPTIONS, K>;
+    K extends keyof Isco3255ConceptNode.Props = keyof Isco3255ConceptNode.Props,
+  > = $Osdk.Instance<Isco3255ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
+    K extends keyof Isco3255ConceptNode.Props = keyof Isco3255ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConsentRecord extends $ObjectTypeDefinition {
+export interface Isco3255ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConsentRecord';
-  primaryKeyApiName: 'consentId';
+  apiName: 'Isco3255ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConsentRecord.ObjectSet;
-    props: ConsentRecord.Props;
-    linksType: ConsentRecord.Links;
-    strictProps: ConsentRecord.StrictProps;
-    requiredProps: 'consentId';
-    apiName: 'ConsentRecord';
-    description: 'Patient consent artifact governing data collection, robot-assisted treatment, and session participation.';
-    displayName: 'Consent Record';
+    objectSet: Isco3255ConceptNode.ObjectSet;
+    props: Isco3255ConceptNode.Props;
+    linksType: Isco3255ConceptNode.Links;
+    strictProps: Isco3255ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco3255ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-3255 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +169,43 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<PhysiotherapySession, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco3255CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3255SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'consentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentId'
+       *   display name: 'CanonicalLabel'
        */
-      consentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentType'
+       *   display name: 'CanonicalTargetId'
        */
-      consentType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentVersion'
+       *   display name: 'ClassificationCode'
        */
-      consentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +233,33 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedAt'
+       *   display name: 'HierarchyDepth'
        */
-      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRobotAssistPermitted'
+       *   display name: 'OntologyVerificationState'
        */
-      isRobotAssistPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedAt'
+       *   display name: 'ParentConceptCode'
        */
-      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ConsentRecord';
+    rid: 'ri.Isco3255ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'consentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConsentRecord = {
+export const Isco3255ConceptNode = {
   type: 'object',
-  apiName: 'ConsentRecord',
+  apiName: 'Isco3255ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'consentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConsentRecord',
+    rid: 'ri.Isco3255ConceptNode',
   },
-} satisfies ConsentRecord & { internalDoNotUseMetadata: { rid: string } } as ConsentRecord;
+} satisfies Isco3255ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco3255ConceptNode;
